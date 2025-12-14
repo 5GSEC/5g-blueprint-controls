@@ -1,0 +1,25 @@
+apiVersion: security.seran.org/v1alpha1
+kind: WorkloadConfig
+metadata:
+  name: nonrt-ric-workload-config
+  namespace: nonrt-sec-plat
+spec:
+  workloads:
+    - workload_name: a1-mediator
+      labels:
+        app: nearrt-sec-plat-a1mediator
+      policies:
+        - name: ksp-near-rt-ric-a1-mediator-zero-trust
+          description: This is a zero trust Kubearmor Policy for ORAN CUUP, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+      sensitive_asset_locations:
+      - /opt/a1cert/
+      - /opt/a1-mediator/
+      - /var/run/secrets/kubernetes.io/serviceaccount/
+    - workload_name: alarmmanager
+      labels:
+        app: nearrt-sec-plat-alarmmanager
+      policies:
+        - name: ksp-near-rt-ric-alarmmanager-zero-trust
+          description: This is a zero trust Kubearmor Policy for ORAN CUUP, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy

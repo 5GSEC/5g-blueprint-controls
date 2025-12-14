@@ -11,7 +11,7 @@ spec:
         - name: ksp-oran-cuup-zero-trust
           description: This is a zero trust Kubearmor Policy for ORAN CUUP, which blocks external access to sensitive assets.
           kind: KubeArmorPolicy
-        - name: oran-cuup-netpol
+        - name: oran-cuup-netpol  
           description: This is a Network Policy for ORAN CUUP, which allows network access to certain ports.
           kind: NetworkPolicy
         - name: kyverno-oran-readonly-volume-mounts
@@ -20,6 +20,9 @@ spec:
         - name: kyverno-oran-restrict-sa-automount-sa-token
           description: This admission policy ensures that all volume mounts in the cluster are read only.
           kind: ClusterPolicy  
+      sensitive_asset_locations:
+        - /run/secrets/kubernetes.io/serviceaccount/
+        - /opt/oai-gnb/etc/gnb.conf
         
 
     - workload_name: DU

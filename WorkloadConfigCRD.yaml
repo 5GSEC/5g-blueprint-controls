@@ -1,0 +1,60 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: workloadconfigs.security.seran.org
+spec:
+  group: security.seran.org
+  names:
+    kind: WorkloadConfig
+    plural: workloadconfigs
+    singular: workloadconfig
+    shortNames:
+      - wlc
+  scope: Namespaced
+  versions:
+    - name: v1alpha1
+      served: true
+      storage: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                workloads:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      workload_name:
+                        type: string
+                      labels:
+                        type: object
+                        additionalProperties:
+                          type: string
+                      sensitive_asset_locations:
+                        type: array
+                        items:
+                          type: string
+                      policies:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            name:
+                              type: string
+                            kind:
+                              type: string
+                            description:
+                              type: string
+                          required:
+                            - name
+                            - kind
+                    required:
+                      - workload_name
+                      - labels
+                      - policies
+      subresources:
+        status: {}
+

@@ -1,0 +1,235 @@
+apiVersion: security.seran.org/v1alpha1
+kind: WorkloadConfig
+metadata:
+  name: nonrt-workload-config
+  namespace: nonrt-sec-plat
+spec:
+  workloads:
+    - workload_name: a1p-manager
+      labels:
+        app.kubernetes.io/name: a1-policymanagement
+      policies:
+        - name: ksp-non-rt-ric-a1pm-zero-trust
+          description: This is a zero trust Kubearmor Policy for a1 policy manger, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-a1pm
+          description: This NetworkPolicy restricts traffic to and from the a1 policy management pod.
+          kind: NetworkPolicy
+
+    - workload_name: AIML model manager
+      labels:
+        app.kubernetes.io/name: aiml-model-mgmt
+      policies:
+        - name: ksp-non-rt-ric-aiml-model-mgmt-zero-trust
+          description: This is a zero trust Kubearmor Policy for aiml model manger, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-aiml
+          description: This NetworkPolicy restricts traffic to and from the ai ml model management pod.
+          kind: NetworkPolicy
+
+    - workload_name: CDM Framework
+      labels:
+        app.kubernetes.io/name: cdm-framework
+      policies:
+        - name: ksp-non-rt-ric-cdmf-zero-trust
+          description: This is a zero trust Kubearmor Policy for cdm framework, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy 
+        - name: netpol-non-rt-ric-cdm-framework
+          description: This NetworkPolicy restricts traffic to and from the cdm framework pod.
+          kind: NetworkPolicy
+
+    - workload_name: DME-core
+      labels:
+        app.kubernetes.io/name: dme-core
+      policies:
+        - name: ksp-non-rt-ric-dme-core-zero-trust
+          description: This is a zero trust Kubearmor Policy for dme core, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-dme-core
+          description: This NetworkPolicy restricts traffic to and from the dme core pod.
+          kind: NetworkPolicy
+
+    - workload_name: rApp-Manager
+      labels:
+        app.kubernetes.io/name: rapp-manager
+      policies:
+        - name: ksp-non-rt-ric-rapp-mgr-zero-trust
+          description: This is a zero trust Kubearmor Policy for rapp manager, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy
+        - name: allow-only-trusted-registry
+          description: This admission policy ensures that only images from trusted registries are pulled.
+          kind: ClusterPolicy           
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-rapp-manager
+          description: This NetworkPolicy restricts traffic to and from the rapp-manager pod.
+          kind: NetworkPolicy
+
+    - workload_name: SME-core
+      labels:
+        app.kubernetes.io/name: sme-core
+      policies:
+        - name: ksp-non-rt-ric-sme-core-zero-trust
+          description: This is a zero trust Kubearmor Policy for sme core, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-sme-core
+          description: This NetworkPolicy restricts traffic to and from the sme core pod.
+          kind: NetworkPolicy
+    - workload_name: CM-adaptor
+      labels:
+        app.kubernetes.io/name: cm-adaptor
+      policies:
+        - name: ksp-non-rt-ric-cm-adaptor-zero-trust
+          description: This is a zero trust Kubearmor Policy for cm-adaptor, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-cm-adaptor
+          description: This NetworkPolicy restricts traffic to and from the cm adaptor pod.
+          kind: NetworkPolicy
+    - workload_name: INV-adaptor
+      labels:
+        app.kubernetes.io/name: inv-adaptor
+      policies:
+        - name: ksp-non-rt-ric-inv-adaptor-zero-trust
+          description: This is a zero trust Kubearmor Policy for inv-adaptor, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-inv-adaptor
+          description: This NetworkPolicy restricts traffic to and from the inv adaptor pod.
+          kind: NetworkPolicy
+    - workload_name: FM-adaptor
+      labels:
+        app.kubernetes.io/name: fault-oam
+      policies:
+        - name: ksp-non-rt-ric-fm-adaptor-zero-trust
+          description: This is a zero trust Kubearmor Policy for fm-adaptor, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-fm-adaptor
+          description: This NetworkPolicy restricts traffic to and from the fm adaptor pod.
+          kind: NetworkPolicy
+    - workload_name: PM-adaptor
+      labels:
+        app.kubernetes.io/name: pm-adaptor
+      policies:
+        - name: ksp-non-rt-ric-pm-adaptor-zero-trust
+          description: This is a zero trust Kubearmor Policy for pm-adaptor, which blocks external access to sensitive assets.
+          kind: KubeArmorPolicy
+        - name: ksp-non-rt-ric-zero-trust
+          description: This is a zero trust Kubearmor Policy for all nonrt ric workload to block access to critical files and processes.
+          kind: KubeArmorPolicy
+        - name: kyverno-readonly-volume-mounts
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy       
+        - name: kyverno-restrict-sa-automount-sa-token
+          description: This admission policy ensures that all volume mounts in the cluster are read only.
+          kind: ClusterPolicy  
+        - name: kyverno-least-privileges
+          description: This admission policy ensures pods have least privileges.
+          kind: ClusterPolicy  
+        - name: netpol-non-rt-ric-pm-adaptor
+          description: This NetworkPolicy restricts traffic to and from the pm adaptor pod.
+          kind: NetworkPolicy
